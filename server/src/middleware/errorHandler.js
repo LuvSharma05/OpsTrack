@@ -28,6 +28,10 @@ function errorHandler(err, req, res, next) {
     status = 400;
     message = 'Validation failed';
     details = Object.values(err.errors).map((e) => ({ field: e.path, message: e.message }));
+  } else if (err.name === 'VersionError') {
+    // Optimistic concurrency: someone else saved this document after we loaded it
+    status = 409;
+    message = 'This record was changed by someone else. Reload it and try again.';
   } else if (err.name === 'TokenExpiredError') {
     status = 401;
     message = 'Token expired';
@@ -40,8 +44,9 @@ function errorHandler(err, req, res, next) {
     message = 'Malformed JSON in request body';
   }
 
-  if (status >= 500) {
-    // Log the real error for us, but never send internals to the client
+  // Unexpected server errors: log the real error for us, never send internals to the
+  // client. An AppError with a 5xx code was thrown on purpose, so its message is kept.
+  if (status >= 500 && !(err instanceof AppError)) {
     console.error(err);
     message = 'Internal server error';
     details = undefined;
