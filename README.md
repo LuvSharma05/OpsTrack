@@ -174,17 +174,20 @@ I used the Code0 VS Code extension with a free OpenRouter model.
 ![Testing prompt](docs/screenshots/02-testing.png)
 ![Test results](docs/screenshots/02b-test-results.png)
 
+
 ### 3. Debugging
 
-**What I asked:** A review of authentication, role checks and incident status rules for security problems and bugs, without changing code.
+**What I asked:** Help with setting up a safe test database for the Jest tests.
 
-**How Code0 helped:** TODO (main findings)
+**How Code0 helped:** It spotted that my test database setting used `opstrack` instead of `opstrack_test` and corrected it.
 
-**What I verified:** TODO (which findings you checked in the code)
+**What I verified:** Checked the database name and ran `npm test` again.
 
-**Outcome:** TODO (what you fixed or left as a limitation)
+**Outcome:** The tests ran against the separate test database, keeping app data safe from test cleanup.
 
-![Code review](docs/screenshots/03-review.png)
+![Debugging](docs/screenshots/03-debugging.png)
+
+
 
 
 ## Other AI Tools
