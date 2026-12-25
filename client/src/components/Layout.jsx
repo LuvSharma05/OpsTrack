@@ -9,6 +9,7 @@ export default function Layout() {
       <header className="navbar">
         <span className="brand">OpsTrack</span>
         <nav>
+          <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/incidents">Incidents</NavLink>
         </nav>
         <div className="navbar-user">
