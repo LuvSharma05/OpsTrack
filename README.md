@@ -169,7 +169,7 @@ I used the Code0 VS Code extension with a free OpenRouter model.
 
 **What I verified:** Reviewed the tests, checked that they use a separate `opstrack_test` database, and ran `npm test` myself.
 
-**Outcome:** All TODO tests passed.
+**Outcome:** All 56 tests passed.
 
 ![Testing prompt](docs/screenshots/02-testing.png)
 ![Test results](docs/screenshots/02b-test-results.png)
