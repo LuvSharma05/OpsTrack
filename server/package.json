@@ -11,7 +11,12 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "seed": "node src/seeds/seed.js"
+    "seed": "node src/seeds/seed.js",
+    "test": "jest --runInBand"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -21,5 +26,9 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.6",
     "zod": "^4.6.7"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 30000
   }
 }
